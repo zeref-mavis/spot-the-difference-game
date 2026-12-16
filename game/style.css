@@ -1,0 +1,210 @@
+/* Cari Perbedaannya! — Taman Robot. System fonts only, no network requests. */
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: #fdf6e3;
+  color: #2d2a26;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+#app { max-width: 1240px; margin: 0 auto; padding: 12px 16px 20px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---- header ---- */
+
+#pageHeader { text-align: center; margin: 2px 0 10px; }
+
+#pageHeader h1 { margin: 0; font-size: 30px; letter-spacing: -0.5px; }
+
+#gameSubtitle { margin: 4px 0 0; color: #7a6f63; font-size: 15px; }
+
+/* ---- HUD ---- */
+
+#hud {
+  display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap;
+  background: #fffaf0; border: 2px solid #e8dcc3; border-radius: 14px;
+  padding: 8px 12px; margin-bottom: 8px;
+}
+
+.stat {
+  display: flex; flex-direction: column; justify-content: center;
+  min-width: 86px; padding: 2px 10px; border-right: 1px solid #f0e6cf;
+}
+
+.stat .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #7a6f63; }
+
+.stat strong { font-size: 21px; line-height: 1.15; }
+
+#hudActions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+
+button {
+  font-family: inherit; font-size: 14px; font-weight: 600;
+  border: 2px solid #e8dcc3; background: #ffffff; color: #2d2a26;
+  border-radius: 10px; padding: 8px 14px; cursor: pointer;
+}
+
+button:hover:not(:disabled) { border-color: #ff8c42; }
+
+button:disabled { opacity: 0.45; cursor: default; }
+
+button kbd {
+  font-family: inherit; font-size: 11px; background: #f0e6cf;
+  border-radius: 4px; padding: 1px 5px; margin-left: 2px;
+}
+
+#hintBtn { background: #fff3d6; }
+#soundBtn { padding: 8px 10px; }
+
+/* ---- toast ---- */
+
+#toast {
+  min-height: 24px; margin: 0 0 6px; text-align: center;
+  font-weight: 600; font-size: 15px; color: #e56b1f;
+  opacity: 0; transition: opacity 0.2s ease;
+}
+
+#toast.show { opacity: 1; }
+
+/* ---- boards ---- */
+
+#boards { display: flex; gap: 16px; }
+
+.panel { flex: 1 1 0; margin: 0; min-width: 0; }
+
+.panel figcaption {
+  text-align: center; font-weight: 800; font-size: 17px;
+  background: #ff8c42; color: #ffffff; border-radius: 10px 10px 0 0;
+  padding: 6px 0; letter-spacing: 0.04em;
+}
+
+#panelB figcaption { background: #42a5f5; }
+
+.scene {
+  border: 3px solid #e8dcc3; border-top: none; border-radius: 0 0 12px 12px;
+  overflow: hidden; background: #dff3ff; cursor: crosshair; line-height: 0;
+}
+
+.scene svg { display: block; width: 100%; height: auto; }
+
+.scene.shake { animation: shake 0.3s ease; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* markers drawn on the pictures */
+
+.marker-ring {
+  fill: rgba(34, 197, 94, 0.12);
+  stroke: #22c55e; stroke-width: 5;
+  animation: pop 0.35s ease;
+}
+
+.marker-check {
+  fill: #16a34a; font-size: 34px; font-weight: 900;
+  animation: pop 0.35s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  70% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.hint-ring {
+  fill: none; stroke: #f59e0b; stroke-width: 5; stroke-dasharray: 10 7;
+  animation: hintPulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes hintPulse {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+.wrong-mark line { stroke: #ef4444; stroke-width: 6; stroke-linecap: round; }
+
+.wrong-mark { animation: fadeOut 0.9s ease forwards; }
+
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+
+.answer-ring {
+  fill: none; stroke: #7c3aed; stroke-width: 4; stroke-dasharray: 8 6;
+}
+
+.answer-label {
+  fill: #5b21b6; font-size: 15px; font-weight: 800;
+  paint-order: stroke; stroke: #ffffff; stroke-width: 4px;
+}
+
+/* ---- footer ---- */
+
+#pageFooter { text-align: center; color: #7a6f63; font-size: 13px; margin-top: 10px; }
+
+/* ---- overlays ---- */
+
+.overlay {
+  position: fixed; inset: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(45, 42, 38, 0.55); padding: 20px;
+}
+
+.overlay.hidden { display: none; }
+
+.card {
+  background: #fffaf0; border-radius: 18px; border: 3px solid #ff8c42;
+  max-width: 520px; width: 100%; padding: 26px 30px; text-align: center;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+.cardEmoji { font-size: 40px; margin: 0; }
+
+.card h2 { margin: 6px 0 2px; font-size: 28px; }
+
+.cardTagline { margin: 0; color: #e56b1f; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 13px; }
+
+.cardText { font-size: 16px; line-height: 1.5; margin: 12px 0; }
+
+.howTo { text-align: left; display: inline-block; margin: 4px 0 10px; padding-left: 22px; line-height: 1.9; font-size: 15px; }
+
+.bestLine { color: #7a6f63; font-size: 14px; margin: 6px 0 14px; }
+
+#startBtn {
+  background: #ff8c42; border-color: #e56b1f; color: #ffffff;
+  font-size: 19px; padding: 12px 30px; border-radius: 12px;
+}
+
+#startBtn:hover { background: #e56b1f; }
+
+.keysHint { color: #7a6f63; font-size: 12px; margin: 12px 0 0; }
+
+#winStats { display: flex; gap: 10px; justify-content: center; margin: 14px 0 18px; flex-wrap: wrap; }
+
+.winStat {
+  display: flex; flex-direction: column; min-width: 96px;
+  background: #ffffff; border: 2px solid #e8dcc3; border-radius: 10px; padding: 8px 6px;
+}
+
+.winStat .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #7a6f63; }
+
+.winStat strong { font-size: 20px; }
+
+.winButtons { display: flex; gap: 10px; justify-content: center; }
+
+#playAgainBtn { background: #ff8c42; border-color: #e56b1f; color: #ffffff; }
+
+#revealBtn { background: #ede9fe; border-color: #c4b5fd; }
+
+@media (max-width: 900px) {
+  #boards { flex-direction: column; }
+  #pageHeader h1 { font-size: 24px; }
+}

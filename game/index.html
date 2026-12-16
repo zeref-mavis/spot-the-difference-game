@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cari Perbedaannya! — Taman Robot</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="pageHeader">
+    <h1>🔍 Cari Perbedaannya!</h1>
+    <p id="gameSubtitle">Taman Robot — temukan 7 perbedaan antara gambar A dan gambar B</p>
+  </header>
+
+  <div id="hud">
+    <div class="stat"><span class="label">Ditemukan</span><strong id="foundCount">0 / 7</strong></div>
+    <div class="stat"><span class="label">Sisa</span><strong id="leftCount">7</strong></div>
+    <div class="stat"><span class="label">Waktu</span><strong id="timer">00:00</strong></div>
+    <div class="stat"><span class="label">Akurasi</span><strong id="accuracy">100%</strong></div>
+    <div class="stat"><span class="label">Petunjuk</span><strong id="hintsLeft">💡 × 3</strong></div>
+    <div id="hudActions">
+      <button id="hintBtn" type="button">💡 Petunjuk <kbd>H</kbd></button>
+      <button id="restartBtn" type="button">↻ Mulai Ulang <kbd>R</kbd></button>
+      <button id="soundBtn" type="button" aria-label="Nyalakan atau matikan suara">🔊</button>
+    </div>
+  </div>
+
+  <p id="toast" role="status" aria-live="polite"></p>
+
+  <main id="boards">
+    <figure class="panel" id="panelA">
+      <figcaption>Gambar A</figcaption>
+      <div class="scene" id="sceneA"></div>
+    </figure>
+    <figure class="panel" id="panelB">
+      <figcaption>Gambar B</figcaption>
+      <div class="scene" id="sceneB"></div>
+    </figure>
+  </main>
+
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+
+  <footer id="pageFooter">
+    Klik perbedaan di gambar mana pun — lingkaran hijau menandainya di kedua gambar.
+    Klik yang salah +3 detik, petunjuk +5 detik. Sepenuhnya offline, tanpa iklan.
+  </footer>
+
+  <div id="startOverlay" class="overlay">
+    <div class="card">
+      <p class="cardEmoji">🤖🌻🐱</p>
+      <h2>Cari Perbedaannya!</h2>
+      <p class="cardTagline">Taman Robot</p>
+      <p class="cardText">Dua gambar hampir sama. Ada <strong>7 perbedaan</strong> tersembunyi di antara keduanya — sinar matahari, balon, burung, sampai pita si kucing. Temukan semuanya secepat mungkin!</p>
+      <ul class="howTo">
+        <li>🖱️ Klik perbedaan di gambar A atau B</li>
+        <li>💡 Stuck? Pakai petunjuk (3×, +5 detik)</li>
+        <li>❌ Klik salah +3 detik — hati-hati!</li>
+      </ul>
+      <p class="bestLine">Waktu terbaikmu: <strong id="bestTime">Belum ada</strong></p>
+      <button id="startBtn" type="button">▶ Mulai Bermain</button>
+      <p class="keysHint">Pintasan: H = petunjuk · R = mulai ulang · Enter = mulai</p>
+    </div>
+  </div>
+
+  <div id="winOverlay" class="overlay hidden">
+    <div class="card">
+      <p class="cardEmoji">🏆</p>
+      <h2 id="winTitle">🎉 Hebat! Kamu Menang!</h2>
+      <p class="cardText">Semua 7 perbedaan ditemukan!</p>
+      <div id="winStats">
+        <div class="winStat"><span class="label">Waktu</span><strong id="winTime">00:00</strong></div>
+        <div class="winStat"><span class="label">Akurasi</span><strong id="winAccuracy">100%</strong></div>
+        <div class="winStat"><span class="label">Klik salah</span><strong id="winWrong">0</strong></div>
+        <div class="winStat"><span class="label">Terbaik</span><strong id="winBest">—</strong></div>
+      </div>
+      <div class="winButtons">
+        <button id="playAgainBtn" type="button">↻ Main Lagi</button>
+        <button id="revealBtn" type="button">Lihat Jawaban</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
