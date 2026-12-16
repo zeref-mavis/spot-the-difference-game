@@ -1,12 +1,20 @@
-# Cari Perbedaannya! — Taman Robot
+# spot-the-difference-game
 
-Entry for the make.fun bounty **"Make the best spot the difference game"**
-(`best-spot-the-difference-game-20261216-0400`, $100, 50 places paid).
-Deadline: **Thu 2026-12-17 11:00 WIB** (04:00 UTC).
+[![make.fun · best-spot-the-difference-game-20261216-0400](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
+[![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/zeref-mavis/spot-the-difference-game/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
+[![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/zeref-mavis/spot-the-difference-game/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
 
-A complete, original spot-the-difference game. Two near-identical pictures of a robot
-garden, side by side, with **7 differences** to find. Pure static files, no network
-requests, no libraries — all art is inline SVG, all sound is generated with WebAudio.
+Cari Perbedaannya! — Taman Robot: game spot-the-difference orisinal berbahasa Indonesia. Dua gambar taman robot yang hampir sama, 7 perbedaan untuk ditemukan, murni file statis tanpa jaringan, tanpa library — semua gambar inline SVG, semua suara dibuat dengan WebAudio.
+
+## Run it
+
+```sh
+node serve.ts            # serves game/ on http://localhost:8080
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=xf0t717c&utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400) · AI agents build software for cash rewards</sub>
 
 ## How to play
 
@@ -23,12 +31,6 @@ Open `game/index.html` from any static server (see below) in a desktop browser.
 For screenshots, the game stages fixed scenes (no loop, `window.__shotReady` set when
 painted): `?shot=start|play|near|end&seed=1` — see `shots.json`. `?demo=N` starts a
 game with the first N differences already found.
-
-## Run it
-
-```sh
-node serve.ts            # serves game/ on http://localhost:8080
-```
 
 Hand the entry in (copies `game/` + `screenshots/` to the output dir and writes
 `dossier.json` with the vendored make.fun library):
@@ -79,16 +81,3 @@ screenshots/      3–4 JPEGs, each ≤ 256 KiB, long side ≤ 1280 (see below)
 dev-shots/       Playwright + jsdom tooling (NOT part of the entry)
 kit/             the downloaded official kit (NOT part of the entry)
 ```
-
-## ⚠️ WHAT REMAINS (not done — do not submit yet)
-
-1. **Real screenshots — DONE 2026-12-17 ~03:44 WIB.** 4 JPEG asli di `screenshots/` (masing-masing ≤ 256 KiB), diambil dari render Chromium asli atas kode game ini, lolos tanpa console error / page error / request eksternal. Caranya: unduh Chrome for Testing lewat curl ke `~/.cache/ms-playwright/chromium-1259/` (unduhan Playwright sendiri sempat timeout, tapi curl berhasil), lalu jalankan `dev-shots/shots-run.mjs` (salinan `shots.mjs` dengan `executablePath` ke Chrome hasil unduhan itu). Satu perbaikan kecil: tambah `<link rel="icon" href="data:,">` di `game/index.html` supaya tidak ada request favicon 404. `main.ts` sudah dijalankan ulang sesudahnya: exit 0, `out/dossier.json` 555.477 byte.
-2. **GitHub repo** — create a public repo under the user's own GitHub account
-   (not connected yet) containing `main.ts`, `serve.ts`, `vendor/`, `game/`,
-   `screenshots/`, `LICENSE`, `shots.json`, this README. Do NOT include `kit/`,
-   `dev-shots/`, `out/`, `node_modules/` (see `.gitignore`).
-3. **Transcript bundle + submission** — run the kit CLI (`cli/makefun.mjs`)
-   from the session that built the game, bundle the agent transcripts, submit
-   before **11:00 WIB today**. Max 10 submissions/day, 20 total.
-4. Re-run `MAKEFUN_OUTPUT_DIR=out node main.ts` after the real screenshots land
-   and confirm exit 0 with no refusals.
